@@ -1,0 +1,26 @@
+# QA-GRPO with NVFP4 W4A16 (weight-only) on Llama-3.1-8B-Instruct, 1 node x 8 GPU.
+#
+# Inherits the ProRLv2 + W4A16 setup from the modelopt exemplar and only pins
+# the model (ungated unsloth mirror of Meta's weights), enables wandb +
+# checkpointing, and turns on val-at-start so eval@0 can be compared to eval@10.
+#
+#   uv run examples/run_grpo.py \
+#     --config examples/configs/recipes/llm/grpo-llama3.1-8b-instruct-1n8g-megatron-qa-nvfp4-w4a16.v1.yaml \
+#     checkpointing.checkpoint_dir=<dir> logger.log_dir=<dir>/logs
+defaults: ../../../../examples/modelopt/qa_grpo_llama8b_megatron.v2.yaml
+
+grpo:
+  val_at_start: true
+
+policy:
+  model_name: unsloth/Meta-Llama-3.1-8B-Instruct
+
+checkpointing:
+  enabled: true
+  save_period: 40
+
+logger:
+  wandb_enabled: true
+  wandb:
+    project: nvfp4-qarl
+    name: qagrpo-w4a16-llama8b
